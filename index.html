@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ايوياا 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff4e8a,#6a5cff,#00c9ff,#ff4e8a);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+    position:relative;
+    padding:20px;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* شاشة القفل */
+
+#lockScreen{
+    position:fixed;
+    inset:0;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.lockBox{
+    width:90%;
+    max-width:350px;
+    background:rgba(255,255,255,.1);
+    backdrop-filter:blur(15px);
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 0 30px rgba(255,255,255,.2);
+}
+
+.lockBox h2{
+    color:white;
+    margin-bottom:20px;
+}
+
+.lockBox input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    outline:none;
+    font-size:18px;
+    margin-bottom:15px;
+    text-align:center;
+}
+
+.lockBox button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:white;
+    color:#ff4e8a;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+#errorText{
+    color:#ffb3b3;
+    margin-top:12px;
+}
+
+/* المحتوى */
+
+.container{
+    width:100%;
+    max-width:420px;
+    text-align:center;
+    color:white;
+    z-index:2;
+    animation:fade 1.5s ease;
+}
+
+.photo{
+    width:240px;
+    height:240px;
+    max-width:80vw;
+    max-height:80vw;
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid white;
+    box-shadow:
+    0 0 20px #fff,
+    0 0 40px #ff4e8a,
+    0 0 70px #6a5cff;
+    animation:float 3s ease-in-out infinite;
+    display:block;
+    margin:0 auto 20px auto;
+}
+
+h1{
+    font-size:38px;
+    margin-bottom:15px;
+    text-shadow:0 0 20px white;
+}
+
+p{
+    font-size:22px;
+    line-height:1.8;
+    margin-bottom:25px;
+    min-height:70px;
+    animation:textGlow 2s infinite;
+}
+
+@keyframes textGlow{
+    0%,100%{
+        text-shadow:0 0 10px white;
+    }
+    50%{
+        text-shadow:0 0 25px white;
+    }
+}
+
+.btn{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:60px;
+    background:white;
+    color:#ff4e8a;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 0 20px rgba(255,255,255,.5);
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+.btn:active{
+    transform:scale(.95);
+}
+
+.star{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{
+        opacity:.2;
+        transform:scale(.8);
+    }
+    50%{
+        opacity:1;
+        transform:scale(1.5);
+    }
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+.confetti{
+    position:absolute;
+    width:12px;
+    height:12px;
+    top:-20px;
+    border-radius:4px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+.flower{
+    position:absolute;
+    top:-60px;
+    font-size:30px;
+    animation:flowersFall linear forwards;
+    pointer-events:none;
+    z-index:1;
+}
+
+@keyframes flowersFall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+.firework{
+    position:absolute;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    pointer-events:none;
+    animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+    0%{transform:translate(0,0) scale(1); opacity:1;}
+    100%{transform:translate(var(--x),var(--y)) scale(0); opacity:0;}
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- شاشة القفل -->
+<div id="lockScreen">
+
+    <div class="lockBox">
+
+        <h2>🔒 ادخل الكود السري</h2>
+
+        <input type="password" id="passwordInput" placeholder="اكتب الكود">
+
+        <button onclick="checkPassword()">فتح الهدية 🎁</button>
+
+        <p id="errorText"></p>
+
+    </div>
+
+</div>
+
+<!-- المحتوى -->
+<div class="container">
+
+    <img src="photo.jpg" class="photo">
+
+    <h1>Happy Birthday Ayoiaa 🎉</h1>
+
+    <p id="text">كل سنة وانتي طيبة يا ايوياا ❤️</p>
+
+    <button class="btn" onclick="party()">افتحي هديتك 🎁</button>
+
+</div>
+
+<!-- الأغنية -->
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* نجوم */
+for(let i=0;i<120;i++){
+    let star=document.createElement("div");
+    star.classList.add("star");
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    star.style.animationDuration=(Math.random()*3+1)+"s";
+    document.body.appendChild(star);
+}
+
+/* كود سري */
+function checkPassword(){
+
+    let password=document.getElementById("passwordInput").value;
+
+    if(password==="ايوياا19"){
+        document.getElementById("lockScreen").style.display="none";
+    }else{
+        document.getElementById("errorText").innerHTML="الكود غلط ❌";
+    }
+}
+
+/* الهدية */
+function party(){
+
+    document.getElementById("music").play();
+
+    document.getElementById("text").innerHTML=
+    "انتي عارفة اني مش بعبر عن حبي ومش بعرف اقول كلام حلو بس حبيت اعملك حاجة مختلفة اقولك بيها كل سنة وانتي طيبة ي اغلي حد ف حياتي وطبعا حبك ف قلبي بيزيد كل يوم , انا بحبك جدا جدا جدا جدا وربنا يخليكي ليا يروح قلبي ويديمك ف حياتي وهما اها 19 سنة بس هتفضلي نونو برضو😂 وان شاء الله كلها فترة صغنونة وتبقي ف بيتي يروح قلبي❤💕❤️";
+
+    /* كونفتي */
+    for(let i=0;i<200;i++){
+
+        let confetti=document.createElement("div");
+        confetti.classList.add("confetti");
+
+        confetti.style.left=Math.random()*100+"vw";
+        confetti.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        confetti.style.animationDuration=(Math.random()*3+2)+"s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>confetti.remove(),5000);
+    }
+
+    /* ورود مستمرة */
+    setInterval(()=>{
+
+        let flower=document.createElement("div");
+        flower.classList.add("flower");
+
+        let flowers=["🌹","🌸","🌺","💐"];
+        flower.innerHTML=flowers[Math.floor(Math.random()*flowers.length)];
+
+        flower.style.left=Math.random()*100+"vw";
+        flower.style.fontSize=(Math.random()*20+25)+"px";
+        flower.style.animationDuration=(Math.random()*5+5)+"s";
+
+        document.body.appendChild(flower);
+
+        setTimeout(()=>flower.remove(),10000);
+
+    },300);
+
+    /* فاير وركس */
+    for(let i=0;i<15;i++){
+
+        let x=Math.random()*window.innerWidth;
+        let y=Math.random()*window.innerHeight/2;
+
+        for(let j=0;j<40;j++){
+
+            let firework=document.createElement("div");
+            firework.classList.add("firework");
+
+            firework.style.left=x+"px";
+            firework.style.top=y+"px";
+            firework.style.background=`hsl(${Math.random()*360},100%,50%)`;
+
+            firework.style.setProperty("--x",(Math.random()-0.5)*300+"px");
+            firework.style.setProperty("--y",(Math.random()-0.5)*300+"px");
+
+            document.body.appendChild(firework);
+
+            setTimeout(()=>firework.remove(),1000);
+        }
+    }
+}
+
+</script>
+
+</body>
+</html>
